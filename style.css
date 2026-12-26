@@ -1,0 +1,199 @@
+/* Farben und Formen wie bei Gefühlsnetz und Trinken und Training. */
+:root {
+  --hintergrund: #f6f5f1;
+  --flaeche: #ffffff;
+  --text: #24231f;
+  --text-leise: #67645c;
+  --rand: #e4e1d9;
+  --rand-stark: #c9c5ba;
+  --faden: #b9b4a8;
+  --schatten: 40, 35, 20;
+  --glanz: rgba(255, 255, 255, .9);
+
+  --gold: #d39318;
+  --violett: #7a64b8;
+  --blau: #4a7fb5;
+  --rot: #cf5540;
+  --gruen: #4f9a68;
+
+  --karte: 300px;
+  --sanft: cubic-bezier(.22, .8, .26, 1);
+  color-scheme: light dark;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: var(--text);
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --hintergrund: #1b1a17;
+    --flaeche: #262521;
+    --text: #ece9e1;
+    --text-leise: #a9a498;
+    --rand: #3a3833;
+    --rand-stark: #5a574f;
+    --faden: #5f5b52;
+    --schatten: 0, 0, 0;
+    --glanz: rgba(255, 255, 255, .035);
+
+    --gold: #e2a83a;
+    --violett: #a08cdc;
+    --blau: #6ea3d8;
+    --rot: #e57560;
+    --gruen: #6fbb88;
+  }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+h1, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at 50% 45%, var(--glanz), transparent 70%), var(--hintergrund);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+/* ---------- Netz ---------- */
+
+.netz {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 40px 32px 24px;
+  display: grid;
+  grid-template-columns: var(--karte) 1fr var(--karte);
+  align-items: center;
+}
+
+.linien { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.linien line {
+  stroke: var(--faden);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  transition: stroke .25s, stroke-width .25s var(--sanft);
+  animation: ziehen .9s var(--sanft);
+}
+.linien line.verwandt { stroke-width: 4.5; }
+.linien line.aktiv { stroke: var(--farbe); stroke-width: 5; }
+@keyframes ziehen { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+.mitte {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  padding: 20px 38px 22px;
+  border-radius: 999px;
+  border: 2px solid var(--text);
+  background: var(--flaeche);
+  box-shadow: 0 0 0 7px rgba(var(--schatten), .06), 0 8px 26px rgba(var(--schatten), .1);
+  text-align: center;
+}
+.mitte h1 { font-size: 30px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; }
+.mitte p { margin-top: 3px; font-size: 14px; color: var(--text-leise); text-wrap: balance; }
+
+.seite { grid-row: 1; display: grid; gap: 60px; }
+.links { grid-column: 1; }
+.rechts { grid-column: 3; }
+.seite li { position: relative; }
+
+.verwandt-marke {
+  position: absolute;
+  bottom: calc(100% + 30px);
+  left: 50%;
+  transform: translate(-50%, 50%);
+  padding: 3px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--rand);
+  background: var(--flaeche);
+  color: var(--text-leise);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* ---------- Eine Seite im Netz ---------- */
+
+[data-farbe="gold"] { --farbe: var(--gold); }
+[data-farbe="violett"] { --farbe: var(--violett); }
+[data-farbe="blau"] { --farbe: var(--blau); }
+
+.knoten {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1.5px solid var(--rand);
+  background: var(--flaeche);
+  box-shadow: 0 2px 10px rgba(var(--schatten), .06);
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color .25s, box-shadow .25s;
+}
+.knoten:focus-visible { outline: 3px solid var(--farbe); outline-offset: 4px; }
+.knoten.aktiv { border-color: var(--farbe); box-shadow: 0 8px 26px rgba(var(--schatten), .13); }
+@media (hover: hover) {
+  .knoten:hover { border-color: var(--farbe); box-shadow: 0 8px 26px rgba(var(--schatten), .13); }
+}
+
+.text { display: block; padding: 13px 18px 16px; }
+.text strong { display: block; font-size: 18px; line-height: 1.25; font-weight: 650; letter-spacing: -.01em; }
+.text span { display: block; margin-top: 4px; }
+.text small { display: block; margin-top: 8px; font-size: 13px; color: var(--text-leise); }
+
+.bild { display: block; width: 100%; background: var(--hintergrund); border-bottom: 1px solid var(--rand); }
+.bild text { font-family: inherit; }
+.faden line { stroke: var(--faden); stroke-linecap: round; }
+.wort { --ton: var(--gold); }
+.wort.violett { --ton: var(--violett); }
+.wort.blau { --ton: var(--blau); }
+.wort.rot { --ton: var(--rot); }
+.wort rect { fill: var(--flaeche); stroke: var(--ton); stroke-opacity: .55; stroke-width: 1.5; }
+.wort circle { fill: var(--ton); }
+.wort text { fill: var(--text); font-size: 15px; font-weight: 500; }
+
+.band { fill: var(--blau); fill-opacity: .14; }
+.grund { stroke: var(--rand-stark); stroke-width: 1.5; stroke-linecap: round; }
+.kurve { fill: none; stroke: var(--blau); stroke-width: 2.6; stroke-linecap: round; }
+.kurve.unten { stroke-width: 2; stroke-dasharray: 1 6; }
+.punkt { fill: var(--gruen); stroke: var(--hintergrund); stroke-width: 2.5; }
+.achse { fill: var(--text-leise); font-size: 12px; }
+
+.fusszeile { padding: 8px 32px 22px; text-align: center; font-size: 12.5px; color: var(--text-leise); }
+
+/* ---------- Mittlere Fenster: schmalere Karten, damit die Linien sichtbar bleiben ---------- */
+
+@media (max-width: 1159px) {
+  :root { --karte: 264px; }
+  .netz { padding-inline: 24px; }
+  .mitte { padding-inline: 28px; }
+}
+
+/* ---------- Schmale Fenster und Handy: alles untereinander ---------- */
+
+@media (max-width: 1019px) {
+  .netz {
+    max-width: 432px;
+    padding: 36px max(20px, env(safe-area-inset-right)) 20px max(20px, env(safe-area-inset-left));
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 44px;
+  }
+  .mitte, .links, .rechts { grid-column: 1; grid-row: auto; }
+}
+@media (max-width: 359px) {
+  .mitte { padding-inline: 24px; }
+  .mitte h1 { font-size: 26px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
