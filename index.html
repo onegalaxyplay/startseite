@@ -8,21 +8,21 @@
 <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1b1a17" media="(prefers-color-scheme: dark)">
 <title>samuel.tools</title>
-<meta name="description" content="Kleine Werkzeuge von Samuel Rodrigues: Gefühlsnetz, Feelings Web, Trinken und Training, Vokabeln.">
+<meta name="description" content="Kleine Werkzeuge von Samuel Rodrigues: Vokabeln, Gefühlsnetz, Feelings Web, Trinken und Training.">
 <link rel="canonical" href="https://samuel.tools/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:url" content="https://samuel.tools/">
 <meta property="og:title" content="samuel.tools">
-<meta property="og:description" content="Kleine Werkzeuge von Samuel Rodrigues: Gefühlsnetz, Feelings Web, Trinken und Training, Vokabeln.">
+<meta property="og:description" content="Kleine Werkzeuge von Samuel Rodrigues: Vokabeln, Gefühlsnetz, Feelings Web, Trinken und Training.">
 <meta property="og:image" content="https://samuel.tools/vorschau.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="samuel.tools, verbunden mit Gefühlsnetz, Feelings Web, Trinken und Training sowie Vokabeln">
+<meta property="og:image:alt" content="samuel.tools, verbunden mit Vokabeln, Gefühlsnetz, Feelings Web sowie Trinken und Training">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -34,8 +34,24 @@
     <p>Kleine Werkzeuge von Samuel Rodrigues</p>
   </header>
 
-  <!-- Neue Seite: ein weiteres <li> in eine der beiden Listen, die Linie zeichnet script.js von selbst. -->
-  <ul class="seite links">
+  <!-- Nach Erscheinungsdatum, die neueste zuletzt. Neue Seite: ein weiteres <li> ans Ende, die Linie zeichnet script.js von selbst. -->
+  <ul class="seiten">
+    <li>
+      <a class="knoten" data-farbe="gruen" href="https://vokabel.samuel.tools/">
+        <svg class="bild" viewBox="0 0 300 124" aria-hidden="true">
+          <g class="faden"><line x1="92" y1="42" x2="208" y2="42" stroke-width="2.6"/></g>
+          <g class="kartei"><rect x="36" y="18" width="104" height="48" rx="11"/><text x="88" y="47">le réseau</text></g>
+          <g class="kartei hinten"><rect x="160" y="18" width="104" height="48" rx="11"/><text x="212" y="47">das Netz</text></g>
+          <line class="grund" x1="40" y1="94" x2="260" y2="94"/>
+          <g class="wieder"><circle cx="40" cy="94" r="5"/><circle cx="62" cy="94" r="5"/><circle cx="100" cy="94" r="5"/><circle cx="164" cy="94" r="5"/><circle cx="260" cy="94" r="5"/></g>
+        </svg>
+        <span class="text">
+          <strong>Vokabeln</strong>
+          <span>Karteikarten, die du mit Claude anlegst und in wachsenden Abständen wiederholst.</span>
+          <small>vokabel.samuel.tools · mit&nbsp;Anmeldung <br>seit <time datetime="2026-09-23">23. September 2026</time></small>
+        </span>
+      </a>
+    </li>
     <li>
       <a class="knoten" data-farbe="gold" href="https://emotionen.samuel.tools/">
         <svg class="bild" viewBox="0 0 300 124" aria-hidden="true">
@@ -54,7 +70,7 @@
         <span class="text">
           <strong>Gefühlsnetz</strong>
           <span>Über 1000 Gefühlswörter zum Auffächern, bis das passende Adjektiv dabei ist.</span>
-          <small>emotionen.samuel.tools</small>
+          <small>emotionen.samuel.tools <br>seit <time datetime="2026-12-17">17. Dezember 2026</time></small>
         </span>
       </a>
     </li>
@@ -77,13 +93,10 @@
         <span class="text">
           <strong>Feelings Web</strong>
           <span>Over 1,000 emotion words to fan out until you find the right one.</span>
-          <small>feelings.samuel.tools</small>
+          <small>feelings.samuel.tools <br>since <time datetime="2026-12-20">December 20, 2026</time></small>
         </span>
       </a>
     </li>
-  </ul>
-
-  <ul class="seite rechts">
     <li>
       <a class="knoten" data-farbe="blau" href="https://trinken.samuel.tools/">
         <svg class="bild" viewBox="0 0 300 124" aria-hidden="true">
@@ -98,23 +111,7 @@
         <span class="text">
           <strong>Trinken und Training</strong>
           <span>Schätzt grob, wie sich Alkohol auf Schlaf und Training am nächsten Tag auswirken kann.</span>
-          <small>trinken.samuel.tools</small>
-        </span>
-      </a>
-    </li>
-    <li>
-      <a class="knoten" data-farbe="gruen" href="https://vokabel.samuel.tools/">
-        <svg class="bild" viewBox="0 0 300 124" aria-hidden="true">
-          <g class="faden"><line x1="92" y1="42" x2="208" y2="42" stroke-width="2.6"/></g>
-          <g class="kartei"><rect x="36" y="18" width="104" height="48" rx="11"/><text x="88" y="47">le réseau</text></g>
-          <g class="kartei hinten"><rect x="160" y="18" width="104" height="48" rx="11"/><text x="212" y="47">das Netz</text></g>
-          <line class="grund" x1="40" y1="94" x2="260" y2="94"/>
-          <g class="wieder"><circle cx="40" cy="94" r="5"/><circle cx="62" cy="94" r="5"/><circle cx="100" cy="94" r="5"/><circle cx="164" cy="94" r="5"/><circle cx="260" cy="94" r="5"/></g>
-        </svg>
-        <span class="text">
-          <strong>Vokabeln</strong>
-          <span>Karteikarten, die du mit Claude anlegst und in wachsenden Abständen wiederholst.</span>
-          <small>vokabel.samuel.tools · mit&nbsp;Anmeldung</small>
+          <small>trinken.samuel.tools <br>seit <time datetime="2026-12-22">22. Dezember 2026</time></small>
         </span>
       </a>
     </li>

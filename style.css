@@ -68,7 +68,6 @@ body {
   margin: 0 auto;
   padding: 40px 32px 24px;
   display: grid;
-  grid-template-columns: var(--karte) 1fr var(--karte);
   align-items: center;
 }
 
@@ -87,8 +86,7 @@ body {
 
 .mitte {
   position: relative;
-  grid-column: 2;
-  grid-row: 1;
+  grid-area: 1 / 1;
   justify-self: center;
   padding: 20px 38px 22px;
   border-radius: 999px;
@@ -100,10 +98,19 @@ body {
 .mitte h1 { font-size: 30px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; }
 .mitte p { margin-top: 3px; font-size: 14px; color: var(--text-leise); text-wrap: balance; }
 
-.seite { grid-row: 1; display: grid; gap: 60px; }
-.links { grid-column: 1; }
-.rechts { grid-column: 3; }
-.seite li { position: relative; }
+/* Breit: im Uhrzeigersinn nach Datum, oben links beginnend. Weitere Seiten folgen darunter. */
+.seiten {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: var(--karte) var(--karte);
+  justify-content: space-between;
+  row-gap: 60px;
+}
+.seiten li { position: relative; }
+.seiten li:nth-child(1) { grid-area: 1 / 1; align-self: end; }
+.seiten li:nth-child(2) { grid-area: 1 / 2; align-self: end; }
+.seiten li:nth-child(3) { grid-area: 2 / 2; }
+.seiten li:nth-child(4) { grid-area: 2 / 1; }
 
 .verwandt-marke {
   position: absolute;
@@ -178,7 +185,7 @@ body {
 /* ---------- Mittlere Fenster: schmalere Karten, damit die Linien sichtbar bleiben ---------- */
 
 @media (max-width: 1159px) {
-  :root { --karte: 264px; }
+  :root { --karte: 272px; }
   .netz { padding-inline: 24px; }
   .mitte { padding-inline: 28px; }
 }
@@ -193,7 +200,9 @@ body {
     align-content: start;
     gap: 44px;
   }
-  .mitte, .links, .rechts { grid-column: 1; grid-row: auto; }
+  .mitte, .seiten { grid-area: auto; }
+  .seiten { grid-template-columns: minmax(0, 1fr); justify-content: stretch; }
+  .seiten li:nth-child(n) { grid-area: auto; }
 }
 @media (max-width: 359px) {
   .mitte { padding-inline: 24px; }
