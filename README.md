@@ -6,6 +6,7 @@ Startseite für https://samuel.tools, verlinkt die anderen Seiten nach Erscheinu
 - https://emotionen.samuel.tools (Gefühlsnetz, Repository `gefuehlsnetz`)
 - https://feelings.samuel.tools (Feelings Web, gebaut aus `gefuehlsnetz`)
 - https://trinken.samuel.tools (Trinken und Training, Repository `trinken`)
+- https://training.samuel.tools (Trainingsübersicht, Repository `training-app`, nur mit Anmeldung)
 
 Ohne Bibliotheken und Build. Neue Seite: in `index.html` ein weiteres `<li>` mit Datum ans Ende der Liste setzen, `script.js` zeichnet die Linie dazu.
 

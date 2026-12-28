@@ -68,7 +68,10 @@ body {
   margin: 0 auto;
   padding: 40px 32px 24px;
   display: grid;
-  align-items: center;
+  grid-template-columns: repeat(3, var(--karte));
+  justify-content: space-between;
+  align-content: center;
+  row-gap: 60px;
 }
 
 .linien { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
@@ -86,8 +89,10 @@ body {
 
 .mitte {
   position: relative;
-  grid-area: 1 / 1;
+  grid-area: 1 / 2;
   justify-self: center;
+  align-self: center;
+  width: max-content;
   padding: 20px 38px 22px;
   border-radius: 999px;
   border: 2px solid var(--text);
@@ -98,19 +103,15 @@ body {
 .mitte h1 { font-size: 30px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; }
 .mitte p { margin-top: 3px; font-size: 14px; color: var(--text-leise); text-wrap: balance; }
 
-/* Breit: im Uhrzeigersinn nach Datum, oben links beginnend. Weitere Seiten folgen darunter. */
-.seiten {
-  grid-area: 1 / 1;
-  display: grid;
-  grid-template-columns: var(--karte) var(--karte);
-  justify-content: space-between;
-  row-gap: 60px;
-}
+/* Breit: im Uhrzeigersinn nach Datum, oben links beginnend. Überschrift und Karten liegen im
+   selben Raster: oben in der Mitte die Überschrift, unten drei Seiten. Weitere folgen darunter. */
+.seiten { display: contents; }
 .seiten li { position: relative; }
 .seiten li:nth-child(1) { grid-area: 1 / 1; align-self: end; }
-.seiten li:nth-child(2) { grid-area: 1 / 2; align-self: end; }
-.seiten li:nth-child(3) { grid-area: 2 / 2; }
-.seiten li:nth-child(4) { grid-area: 2 / 1; }
+.seiten li:nth-child(2) { grid-area: 1 / 3; align-self: end; }
+.seiten li:nth-child(3) { grid-area: 2 / 3; }
+.seiten li:nth-child(4) { grid-area: 2 / 2; }
+.seiten li:nth-child(5) { grid-area: 2 / 1; }
 
 .verwandt-marke {
   position: absolute;
@@ -172,6 +173,7 @@ body {
 .grund { stroke: var(--rand-stark); stroke-width: 1.5; stroke-linecap: round; }
 .kurve { fill: none; stroke: var(--blau); stroke-width: 2.6; stroke-linecap: round; }
 .kurve.unten { stroke-width: 2; stroke-dasharray: 1 6; }
+.saeulen path { fill: none; stroke: var(--violett); stroke-opacity: .5; stroke-width: 14; }
 .punkt { fill: var(--gruen); stroke: var(--hintergrund); stroke-width: 2.5; }
 .achse { fill: var(--text-leise); font-size: 12px; }
 
@@ -200,8 +202,8 @@ body {
     align-content: start;
     gap: 44px;
   }
-  .mitte, .seiten { grid-area: auto; }
-  .seiten { grid-template-columns: minmax(0, 1fr); justify-content: stretch; }
+  .mitte { grid-area: auto; width: auto; }
+  .seiten { display: grid; grid-template-columns: minmax(0, 1fr); gap: 60px; }
   .seiten li:nth-child(n) { grid-area: auto; }
 }
 @media (max-width: 359px) {
