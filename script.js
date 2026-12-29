@@ -18,10 +18,7 @@
   // Verwandte Seiten (dieselbe Seite in einer anderen Sprache) hängen zusätzlich direkt aneinander.
   for (const eintrag of netz.querySelectorAll("li.verwandt")) {
     const vorher = eintrag.previousElementSibling;
-    if (vorher) neueVerwandtschaft(vorher.querySelector(".knoten"), eintrag.querySelector(".knoten"));
-  }
-  function neueVerwandtschaft(a, b) {
-    linien.push(neueLinie(a, b, "verwandt"));
+    if (vorher) linien.push(neueLinie(vorher.querySelector(".knoten"), eintrag.querySelector(".knoten"), "verwandt"));
   }
 
   const zeichnen = () => {

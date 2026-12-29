@@ -90,7 +90,7 @@ body {
 
 .mitte {
   position: relative;
-  grid-area: 2 / 2;
+  grid-area: 2 / 1 / auto / -1;   /* belegt die ganze Zeile, damit weitere Karten darunter landen */
   justify-self: center;
   align-self: center;
   width: max-content;
@@ -154,7 +154,6 @@ body {
   transition: border-color .25s, box-shadow .25s;
 }
 .knoten:focus-visible { outline: 3px solid var(--farbe); outline-offset: 4px; }
-.knoten.aktiv { border-color: var(--farbe); box-shadow: 0 8px 26px rgba(var(--schatten), .13); }
 @media (hover: hover) {
   .knoten:hover { border-color: var(--farbe); box-shadow: 0 8px 26px rgba(var(--schatten), .13); }
 }
