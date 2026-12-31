@@ -17,7 +17,7 @@
   --gruen: #4f9a68;
 
   --karte: 300px;
-  --halbweg: 58px;
+  --halbweg: 30px;   /* halber Abstand zwischen zwei Karten untereinander */
   --sanft: cubic-bezier(.22, .8, .26, 1);
   color-scheme: light dark;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
@@ -72,7 +72,7 @@ body {
   grid-template-columns: repeat(3, var(--karte));
   justify-content: space-between;
   align-content: center;
-  row-gap: 38px;
+  row-gap: calc(2 * var(--halbweg));
 }
 
 .linien { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
@@ -90,7 +90,7 @@ body {
 
 .mitte {
   position: relative;
-  grid-area: 2 / 1 / auto / -1;   /* belegt die ganze Zeile, damit weitere Karten darunter landen */
+  grid-area: 2 / 2;
   justify-self: center;
   align-self: center;
   width: max-content;
@@ -104,19 +104,18 @@ body {
 .mitte h1 { font-size: 30px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; }
 .mitte p { margin-top: 3px; font-size: 14px; color: var(--text-leise); text-wrap: balance; }
 
-/* Breit: sechs Seiten als Sechseck um die Überschrift, im Uhrzeigersinn nach Datum, beginnend oben in
-   der Mitte. Die Karten links und rechts rücken etwas zur Mitte. Weitere folgen darunter. */
+/* Breit: acht Seiten als Ring um die Überschrift, im Uhrzeigersinn nach Datum, beginnend oben in der
+   Mitte. Weitere folgen darunter. */
 .seiten { display: contents; }
-.seiten li { position: relative; }
+.seiten li { position: relative; display: grid; }   /* Karten einer Zeile sind gleich hoch */
 .seiten li:nth-child(1) { grid-area: 1 / 2; }
 .seiten li:nth-child(2) { grid-area: 1 / 3; }
-.seiten li:nth-child(3) { grid-area: 3 / 3; }
-.seiten li:nth-child(4) { grid-area: 3 / 2; }
-.seiten li:nth-child(5) { grid-area: 3 / 1; }
-.seiten li:nth-child(6) { grid-area: 1 / 1; }
-.seiten li:is(:nth-child(1), :nth-child(2), :nth-child(6)) { align-self: end; }
-.seiten li:is(:nth-child(2), :nth-child(6)) { top: 34px; }
-.seiten li:is(:nth-child(3), :nth-child(5)) { top: -34px; }
+.seiten li:nth-child(3) { grid-area: 2 / 3; }
+.seiten li:nth-child(4) { grid-area: 3 / 3; }
+.seiten li:nth-child(5) { grid-area: 3 / 2; }
+.seiten li:nth-child(6) { grid-area: 3 / 1; }
+.seiten li:nth-child(7) { grid-area: 2 / 1; }
+.seiten li:nth-child(8) { grid-area: 1 / 1; }
 
 .verwandt-marke {
   position: absolute;
@@ -195,6 +194,19 @@ body {
 .topf rect { stroke: var(--text); stroke-width: 2; }
 .topf text { fill: var(--text); font-size: 15px; font-weight: 650; text-anchor: middle; }
 
+.zeilen line { stroke: var(--rand-stark); stroke-width: 3; stroke-linecap: round; }
+.stift { fill: var(--gold); }
+.kette circle { fill: var(--gold); stroke: var(--gold); stroke-width: 2; }
+.kette .leer { fill: none; stroke: var(--rand-stark); }
+.kette .heute { fill: var(--flaeche); }
+
+.plan rect { fill: var(--flaeche); stroke: var(--rand-stark); stroke-width: 1.5; }
+.plan .gold { fill: var(--gold); fill-opacity: .2; stroke: var(--gold); stroke-opacity: .7; }
+.plan .violett { fill: var(--violett); fill-opacity: .2; stroke: var(--violett); stroke-opacity: .7; }
+.erledigt circle { fill: var(--gruen); }
+.erledigt path { fill: none; stroke: var(--flaeche); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.erledigt line { stroke: var(--rand-stark); stroke-width: 3; stroke-linecap: round; }
+
 .fusszeile { padding: 8px 32px 22px; text-align: center; font-size: 12.5px; color: var(--text-leise); }
 
 /* ---------- Mittlere Fenster: schmalere Karten, damit die Linien sichtbar bleiben ---------- */
@@ -208,17 +220,16 @@ body {
 /* ---------- Schmale Fenster und Handy: alles untereinander ---------- */
 
 @media (max-width: 1019px) {
-  :root { --halbweg: 30px; }
   .netz {
     max-width: 432px;
     padding: 36px max(20px, env(safe-area-inset-right)) 20px max(20px, env(safe-area-inset-left));
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
-    gap: 44px;
+    row-gap: 44px;
   }
   .mitte { grid-area: auto; width: auto; }
-  .seiten { display: grid; grid-template-columns: minmax(0, 1fr); gap: 60px; }
-  .seiten li:nth-child(n) { grid-area: auto; top: 0; }
+  .seiten { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: calc(2 * var(--halbweg)); }
+  .seiten li:nth-child(n) { grid-area: auto; }
 }
 @media (max-width: 359px) {
   .mitte { padding-inline: 24px; }
