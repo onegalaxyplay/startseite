@@ -16,7 +16,8 @@
   --rot: #cf5540;
   --gruen: #4f9a68;
 
-  --karte: 300px;
+  --karte: 272px;
+  --bauch: 0px;      /* so weit rücken die Seiten nach außen und die Ecken nach innen */
   --halbweg: 30px;   /* halber Abstand zwischen zwei Karten untereinander */
   --sanft: cubic-bezier(.22, .8, .26, 1);
   color-scheme: light dark;
@@ -65,14 +66,13 @@ body {
   position: relative;
   flex: 1;
   width: 100%;
-  max-width: 1160px;
   margin: 0 auto;
-  padding: 40px 32px 24px;
+  padding: 28px 24px 14px;
   display: grid;
   grid-template-columns: repeat(3, var(--karte));
-  justify-content: space-between;
+  justify-content: center;
   align-content: center;
-  row-gap: calc(2 * var(--halbweg));
+  gap: calc(2 * var(--halbweg)) clamp(60px, 7vw, 110px);
 }
 
 .linien { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
@@ -116,11 +116,13 @@ body {
 .seiten li:nth-child(6) { grid-area: 3 / 1; }
 .seiten li:nth-child(7) { grid-area: 2 / 1; }
 .seiten li:nth-child(8) { grid-area: 1 / 1; }
+.seiten li:is(:nth-child(2), :nth-child(4), :nth-child(7)) { left: calc(-1 * var(--bauch)); }
+.seiten li:is(:nth-child(3), :nth-child(6), :nth-child(8)) { left: var(--bauch); }
 
 .verwandt-marke {
   position: absolute;
   bottom: calc(100% + var(--halbweg));   /* mitten auf der Linie zwischen den beiden Karten */
-  left: 50%;
+  left: calc(50% - var(--bauch));
   transform: translate(-50%, 50%);
   padding: 3px 11px;
   border-radius: 999px;
@@ -161,6 +163,8 @@ body {
 .text strong { display: block; font-size: 18px; line-height: 1.25; font-weight: 650; letter-spacing: -.01em; }
 .text span { display: block; margin-top: 4px; }
 .text small { display: block; margin-top: 8px; font-size: 13px; color: var(--text-leise); }
+.text .seit { margin-top: 0; }
+.seit i { font-style: normal; }
 
 .bild { display: block; width: 100%; background: var(--hintergrund); border-bottom: 1px solid var(--rand); }
 .bild text { font-family: inherit; }
@@ -209,12 +213,27 @@ body {
 
 .fusszeile { padding: 8px 32px 22px; text-align: center; font-size: 12.5px; color: var(--text-leise); }
 
-/* ---------- Mittlere Fenster: schmalere Karten, damit die Linien sichtbar bleiben ---------- */
+/* ---------- Laptop und größer: alles auf einen Blick, die Bilder richten sich nach der Fensterhöhe ---------- */
 
-@media (max-width: 1159px) {
-  :root { --karte: 272px; }
-  .netz { padding-inline: 24px; }
+@media (min-width: 1020px) {
+  :root { --halbweg: clamp(20px, 3.4svh, 36px); }
+  .bild { height: clamp(64px, (100svh - var(--rest)) / 3 - var(--halbweg) * 4 / 3, 140px); }   /* --rest: alles außer Bildern und Abständen */
+  .text { position: relative; padding: 11px 18px 13px; font-size: 14.5px; line-height: 1.4; }
+  .text small { margin-top: 6px; }
+}
+@media (min-width: 1020px) and (max-width: 1239px) {
+  :root { --rest: 572px; }
   .mitte { padding-inline: 28px; }
+}
+@media (min-width: 1240px) {
+  :root { --rest: 448px; --karte: clamp(340px, 21vw, 380px); --bauch: clamp(0px, (100vw - 1300px) / 5, 40px); }
+  .text .seit { position: absolute; top: 15px; right: 18px; margin: 0; line-height: 18px; }   /* Datum neben dem Namen */
+  .seit i { display: none; }
+}
+@media (min-width: 1600px) {
+  .mitte { padding: 24px 46px 26px; }
+  .mitte h1 { font-size: 36px; }
+  .mitte p { font-size: 16px; }
 }
 
 /* ---------- Schmale Fenster und Handy: alles untereinander ---------- */
@@ -227,7 +246,7 @@ body {
     align-content: start;
     row-gap: 44px;
   }
-  .mitte { grid-area: auto; width: auto; }
+  .mitte { grid-area: auto; width: auto; padding-inline: 28px; }
   .seiten { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: calc(2 * var(--halbweg)); }
   .seiten li:nth-child(n) { grid-area: auto; }
 }
