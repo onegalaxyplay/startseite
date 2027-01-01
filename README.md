@@ -1,9 +1,8 @@
 # samuel.tools
 
-Startseite für https://samuel.tools, verlinkt die anderen Seiten nach Erscheinungsdatum:
+Startseite für https://samuel.tools, verlinkt die anderen Seiten (emotionen.samuel.tools ist online, aber nicht mehr verlinkt):
 
 - https://vokabel.samuel.tools (Vokabeln, Repository `vokabel-app`, nur mit Anmeldung)
-- https://emotionen.samuel.tools (Gefühlsnetz, Repository `gefuehlsnetz`)
 - https://feelings.samuel.tools (Feelings Web, gebaut aus `gefuehlsnetz`)
 - https://trinken.samuel.tools (Trinken und Training, Repository `trinken`)
 - https://training.samuel.tools (Trainingsübersicht, Repository `training-app`, nur mit Anmeldung)
@@ -12,6 +11,6 @@ Startseite für https://samuel.tools, verlinkt die anderen Seiten nach Erscheinu
 - https://schule.samuel.tools (Schule, aus demselben Projekt, nur mit Anmeldung)
 - https://todo.samuel.tools (To-do, aus demselben Projekt, nur mit Anmeldung)
 
-Ohne Bibliotheken und Build. Neue Seite: in `index.html` ein weiteres `<li>` mit Datum ans Ende der Liste setzen, `script.js` zeichnet die Linie dazu. Die Plätze der ersten neun stehen in `style.css`, weitere folgen darunter.
+Ohne Bibliotheken und Build. Neue Seite: in `index.html` ein weiteres `<li>` mit Datum ans Ende der Liste setzen, `script.js` zeichnet die Linie dazu. Die Plätze der ersten acht stehen in `style.css`, weitere folgen darunter.
 
 Bei Änderungen an `style.css` oder `script.js` die `?v=`-Nummer in `index.html` erhöhen. Das Vorschaubild entsteht aus `vorschau-quelle.svg`.

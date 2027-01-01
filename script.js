@@ -6,20 +6,14 @@
   const mitte = document.getElementById("mitte");
   const knoten = [...netz.querySelectorAll(".knoten")];
 
-  const neueLinie = (von, nach, klasse) => {
+  const neueLinie = (von, nach) => {
     const linie = document.createElementNS("http://www.w3.org/2000/svg", "line");
     linie.setAttribute("pathLength", "1");
-    if (klasse) linie.classList.add(klasse);
     flaeche.append(linie);
     return { linie, von, nach };
   };
 
   const linien = knoten.map((k) => neueLinie(mitte, k));
-  // Verwandte Seiten (dieselbe Seite in einer anderen Sprache) hängen zusätzlich direkt aneinander.
-  for (const eintrag of netz.querySelectorAll("li.verwandt")) {
-    const vorher = eintrag.previousElementSibling;
-    if (vorher) linien.push(neueLinie(vorher.querySelector(".knoten"), eintrag.querySelector(".knoten"), "verwandt"));
-  }
 
   const zeichnen = () => {
     const rahmen = netz.getBoundingClientRect();
