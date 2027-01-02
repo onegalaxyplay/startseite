@@ -1,10 +1,10 @@
-// Zeichnet die Linien von der Mitte zu jeder Seite. Ohne JavaScript fehlen nur die Linien.
+// Zeichnet die Linien von der Überschrift zu jeder Seite, in ich.html zu jedem Korb. Ohne JavaScript fehlen nur die Linien.
 (() => {
   "use strict";
   const netz = document.getElementById("netz");
   const flaeche = document.getElementById("linien");
   const mitte = document.getElementById("mitte");
-  const knoten = [...netz.querySelectorAll(".knoten")];
+  const knoten = [...netz.querySelectorAll(".knoten, .korb")];
 
   const neueLinie = (von, nach) => {
     const linie = document.createElementNS("http://www.w3.org/2000/svg", "line");
@@ -17,13 +17,13 @@
 
   const zeichnen = () => {
     const rahmen = netz.getBoundingClientRect();
-    const punkt = (el) => {
+    const punkt = (el, hoehe) => {
       const r = el.getBoundingClientRect();
-      return [r.left + r.width / 2 - rahmen.left, r.top + r.height / 2 - rahmen.top];
+      return [r.left + r.width / 2 - rahmen.left, r.top + r.height * hoehe - rahmen.top];
     };
     for (const { linie, von, nach } of linien) {
-      const [x1, y1] = punkt(von);
-      const [x2, y2] = punkt(nach);
+      const [x1, y1] = punkt(von, 0.5);
+      const [x2, y2] = punkt(nach, 0);
       linie.setAttribute("x1", x1);
       linie.setAttribute("y1", y1);
       linie.setAttribute("x2", x2);

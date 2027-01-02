@@ -1,16 +1,18 @@
 # samuel.tools
 
-Startseite für https://samuel.tools, verlinkt die anderen Seiten (emotionen.samuel.tools ist online, aber nicht mehr verlinkt):
+Startseite für https://samuel.tools. Ohne Bibliotheken und Build, zwei Seiten:
 
-- https://vokabel.samuel.tools (Vokabeln, Repository `vokabel-app`, nur mit Anmeldung)
-- https://feelings.samuel.tools (Feelings Web, gebaut aus `gefuehlsnetz`)
-- https://trinken.samuel.tools (Trinken und Training, Repository `trinken`)
-- https://training.samuel.tools (Trainingsübersicht, Repository `training-app`, nur mit Anmeldung)
-- https://poker.samuel.tools (Poker, Repository `poker`, läuft auf Cloudflare Workers)
-- https://journal.samuel.tools (Journal, Projekt `journal-app`, nur mit Anmeldung)
-- https://schule.samuel.tools (Schule, aus demselben Projekt, nur mit Anmeldung)
-- https://todo.samuel.tools (To-do, aus demselben Projekt, nur mit Anmeldung)
+- `index.html` (https://samuel.tools): für Besucher, nur Seiten, die jeder ohne Anmeldung benutzen kann.
+- `ich.html` (https://samuel.tools/ich): „Mein Bereich“, alle Seiten in Körben. Unauffällig verlinkt, aber nicht geheim: nichts hineinschreiben, was niemand sehen darf.
 
-Ohne Bibliotheken und Build. Neue Seite: in `index.html` ein weiteres `<li>` mit Datum ans Ende der Liste setzen, `script.js` zeichnet die Linie dazu. Die Plätze der ersten acht stehen in `style.css`, weitere folgen darunter.
+| Korb | Seiten |
+|---|---|
+| Jeden Tag | https://todo.samuel.tools, https://journal.samuel.tools (beide `journal-app`), https://training.samuel.tools (`training-app`) |
+| Lernen | https://schule.samuel.tools (`journal-app`), https://vokabel.samuel.tools (`vokabel-app`) |
+| Für alle | https://poker.samuel.tools (`poker`), https://feelings.samuel.tools (gebaut aus `gefuehlsnetz`), https://trinken.samuel.tools (`trinken`) |
 
-Bei Änderungen an `style.css` oder `script.js` die `?v=`-Nummer in `index.html` erhöhen. Das Vorschaubild entsteht aus `vorschau-quelle.svg`.
+Alles außer „Für alle“ braucht eine Anmeldung. emotionen.samuel.tools ist online, aber nicht verlinkt.
+
+Neue Seite: in `ich.html` eine Taste in den passenden Korb setzen, mit Bild (`.bild`, am Laptop) und Symbol (`.zeichen`, am Handy). Ist sie für alle offen, zusätzlich in `index.html` ein `<li>` mit Datum ans Ende der Liste. Die Linien zeichnet `script.js`. Körbe richten sich danach, wann man etwas braucht; ein neuer lohnt sich erst ab mehr als sechs Tasten in einem.
+
+Bei Änderungen an `style.css` oder `script.js` die `?v=`-Nummer in `index.html` und `ich.html` erhöhen. Das Vorschaubild entsteht aus `vorschau-quelle.svg`.
