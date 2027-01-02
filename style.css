@@ -68,7 +68,7 @@ body {
   margin: 0 auto;
   padding: 28px 24px 14px;
   display: grid;
-  grid-template-columns: repeat(3, var(--karte));
+  grid-template-columns: repeat(4, var(--karte));
   justify-content: center;
   align-content: center;
   gap: 84px clamp(28px, 4vw, 64px);
@@ -243,13 +243,13 @@ body {
 /* ---------- Laptop und größer: füllt das Fenster, die Bilder richten sich nach der Höhe ---------- */
 
 @media (min-width: 1020px) {
-  :root { --karte: clamp(290px, 28vw, 440px); }
-  .netz { gap: clamp(56px, 10svh, 110px) clamp(28px, 3vw, 52px); }
+  :root { --karte: clamp(222px, 21.5vw, 380px); }
+  .netz { gap: clamp(56px, 10svh, 110px) clamp(22px, 2.2vw, 44px); }
   .mitte { padding: 24px 54px 27px; }
   .mitte h1 { font-size: 42px; }
   .mitte p { font-size: 17px; }
   .knoten .bild { height: clamp(120px, 25svh, 230px); }
-  .knoten .text { position: relative; padding: 17px 22px 20px; font-size: 16.5px; }
+  .knoten .text { position: relative; padding: 16px 20px 19px; font-size: 16px; }
   .knoten .text strong { font-size: 22px; }
   .knoten .text small { margin-top: 10px; font-size: 14px; }
   .knoten .text .seit { margin-top: 0; }
@@ -306,8 +306,8 @@ body {
 @media (min-width: 1020px) and (max-width: 1239px) {
   .taste small { flex-basis: 100%; }   /* schmal: Beschreibung immer unter dem Namen */
 }
-@media (min-width: 1240px) {
-  .knoten .text .seit { position: absolute; top: 20px; right: 22px; margin: 0; line-height: 22px; }   /* Datum neben dem Namen */
+@media (min-width: 1600px) {
+  .knoten .text .seit { position: absolute; top: 19px; right: 20px; margin: 0; line-height: 22px; }   /* Datum neben dem Namen */
   .seit i { display: none; }
 }
 
